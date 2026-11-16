@@ -21,7 +21,7 @@ public abstract class Unit {
         this.fromBaseFunction = fromBaseFunction;
     }
 
-    public Unit(String name, String nameSingle, String symbol, Unit baseUnit, double scaleFactor) {
+    protected Unit(String name, String nameSingle, String symbol, Unit baseUnit, double scaleFactor) {
         this.name = name;
         this.nameSingle = nameSingle;
         this.symbol = symbol;
@@ -39,7 +39,6 @@ public abstract class Unit {
     public double fromBaseUnit(double baseMagnitude) {
         return this.fromBaseFunction.apply(baseMagnitude);
     }
-
 
     @Override
     public String toString() {
