@@ -2,7 +2,7 @@ package net.altoncook.measurelib.unit;
 
 import net.altoncook.measurelib.unit.dimensions.*;
 
-public class Units {
+public class BasicUnits {
     // TODO: add easier way to build units off of each other, like having feet just be defined as 12 inches
     public static final RealUnit VALUE = new RealUnit("", "", "", null, 1);
     public static final RealUnit PI_UNITS = new RealUnit("π", "π", "π", VALUE, Math.PI);
@@ -15,14 +15,14 @@ public class Units {
     public static final DistanceUnit INCHES = new DistanceUnit("inches", "inch", "in", 0.0254D);
 
 
-    public static final MassUnit KILOGRAM = new MassUnit("kilograms", "kilogram", "kg", null, 1);
-    public static final MassUnit GRAM = new MassUnit("grams", "gram", "kg", KILOGRAM, 1 / 1000D);
+    public static final MassUnit KILOGRAMS = new MassUnit("kilograms", "kilogram", "kg", null, 1);
+    public static final MassUnit GRAMS = new MassUnit("grams", "gram", "g", KILOGRAMS, 1 / 1000D);
 
     public static final TimeUnit SECONDS = new TimeUnit("seconds", "second", "s", null, 1);
     public static final TimeUnit MILLISECONDS = new TimeUnit("milliseconds", "milliseconds", "ms", SECONDS, 1 / 1000D);
     public static final TimeUnit MINUTES = new TimeUnit("minutes", "minute", "min", SECONDS, 60);
 
-    private Units() {
+    private BasicUnits() {
     }
 
 }

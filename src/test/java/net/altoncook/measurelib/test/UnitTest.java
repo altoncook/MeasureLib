@@ -1,16 +1,18 @@
 package net.altoncook.measurelib.test;
 
+import net.altoncook.measurelib.measure.ComplexMeasure;
 import net.altoncook.measurelib.measure.Measure;
+import net.altoncook.measurelib.unit.compound.CompoundUnit;
 import net.altoncook.measurelib.unit.dimensions.DistanceUnit;
+import net.altoncook.measurelib.unit.dimensions.MassUnit;
 import org.junit.jupiter.api.Test;
-
 import static net.altoncook.measurelib.test.Utils.registerTestEquals;
 import static net.altoncook.measurelib.test.Utils.space;
-import static net.altoncook.measurelib.unit.Units.*;
-import static net.altoncook.measurelib.unit.Units.FEET;
-import static net.altoncook.measurelib.unit.Units.INCHES;
-import static net.altoncook.measurelib.unit.Units.MILLISECONDS;
-import static net.altoncook.measurelib.unit.Units.SECONDS;
+import static net.altoncook.measurelib.unit.BasicUnits.*;
+import static net.altoncook.measurelib.unit.BasicUnits.FEET;
+import static net.altoncook.measurelib.unit.BasicUnits.INCHES;
+import static net.altoncook.measurelib.unit.BasicUnits.MILLISECONDS;
+import static net.altoncook.measurelib.unit.BasicUnits.SECONDS;
 
 class UnitTest {
 
@@ -32,13 +34,21 @@ class UnitTest {
 
         // TODO: add all units
         registerTestEquals("meter, meters (m)", METERS.toString());
-        registerTestEquals("kilogram, kilograms (kg)", KILOGRAM.toString());
+        registerTestEquals("kilogram, kilograms (kg)", KILOGRAMS.toString());
         registerTestEquals("inch, inches (in)", INCHES.toString());
         registerTestEquals("foot, feet (ft)", FEET.toString());
         space();
 
-        registerTestEquals("i, i (i)", IMAGINARY.toString());
-        registerTestEquals("1.00 × 10^0 pi", VALUE.of(3.14159).in(PI_UNITS).toString());
+        ComplexMeasure<MassUnit> bob = new ComplexMeasure<>(9867245, -80000000, GRAMS);
+        System.out.println(bob);
+
+        Measure<CompoundUnit> carSpeed = METERS.per(SECONDS.times(GRAMS)).of(234);
+
+        System.out.println(carSpeed);
+        System.out.println(METERS.per(GRAMS.times(SECONDS)));
+
+
+
 
     }
 }

@@ -3,7 +3,7 @@ package net.altoncook.measurelib.contant;
 import net.altoncook.measurelib.measure.Measure;
 import net.altoncook.measurelib.unit.dimensions.RealUnit;
 
-import static net.altoncook.measurelib.unit.Units.VALUE;
+import static net.altoncook.measurelib.unit.BasicUnits.VALUE;
 
 public class Constants {
 

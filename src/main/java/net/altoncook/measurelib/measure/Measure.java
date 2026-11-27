@@ -1,12 +1,11 @@
 package net.altoncook.measurelib.measure;
 
 import net.altoncook.measurelib.unit.Unit;
-import net.altoncook.measurelib.unit.Units;
 
 
 /**
  * Represents a {@link Unit} and the amount of it as a magnitude.
- * @param <U> Dimension of the unit e.g. {@link net.altoncook.measurelib.unit.dimensions.DistanceUnit}, {@link net.altoncook.measurelib.unit.dimensions.MassUnit}
+ * @param <U> Dimension of the unit e.g. {@link net.altoncook.measurelib.unit.dimensions.DistanceUnit}, {@link net.altoncook.measurelib.unit.dimensions.MassUnit}.
  */
 public class Measure<U extends Unit> {
     private final double magnitude;
@@ -27,15 +26,15 @@ public class Measure<U extends Unit> {
 
 
     /**
-     * Gets the magnitude of the Measure Object.
+     * Gets the magnitude of the Measure. Note this does not convert it to the base unit.
      *
-     * @return Magnitude of the Measure Object in terms of the unit.
+     * @return Magnitude of the Measure in terms of its unit.
      */
     public double get() {
         return magnitude;
     }
 
-    public Unit getUnit() {
+    public U getUnit() {
         return unit;
     }
 
@@ -61,7 +60,7 @@ public class Measure<U extends Unit> {
             exponent++;
             formattedValue = ("%." + sigFigs + "g").formatted(value);
         }
-        return ("%s × 10^%s %s").formatted(formattedValue, exponent, unit.name);
+        return ("%s · 10^%s %s").formatted(formattedValue, exponent, unit.name);
     }
 
 }
