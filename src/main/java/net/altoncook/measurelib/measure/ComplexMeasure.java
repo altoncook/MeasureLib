@@ -2,6 +2,10 @@ package net.altoncook.measurelib.measure;
 
 import net.altoncook.measurelib.unit.Unit;
 
+/**
+ * Represents a {@link Unit} and the amount of it as a complex magnitude.
+ * @param <U> Dimension of the unit e.g. {@link net.altoncook.measurelib.unit.dimensions.DistanceUnit}, {@link net.altoncook.measurelib.unit.dimensions.MassUnit}.
+ */
 public class ComplexMeasure<U extends Unit> {
     private final double realMagnitude;
     private final double imaginaryMagnitude;

@@ -112,7 +112,7 @@ public class CompoundUnit extends Unit {
     }
 
     private static String buildName(Map<? extends Unit, Double> units, boolean pluralNumerator) {
-        if (units.isEmpty()) return "dimensionless";
+        if (units.isEmpty()) return "";
 
         String num = units.entrySet().stream()
                 .filter(e -> e.getValue() > 0)

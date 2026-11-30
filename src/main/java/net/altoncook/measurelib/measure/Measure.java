@@ -2,12 +2,15 @@ package net.altoncook.measurelib.measure;
 
 import net.altoncook.measurelib.unit.Unit;
 
+import java.math.BigDecimal;
+
 
 /**
  * Represents a {@link Unit} and the amount of it as a magnitude.
  * @param <U> Dimension of the unit e.g. {@link net.altoncook.measurelib.unit.dimensions.DistanceUnit}, {@link net.altoncook.measurelib.unit.dimensions.MassUnit}.
  */
 public class Measure<U extends Unit> {
+    // TODO: Combine Complex Measure and Measure into one by making a class that hold can hold a complex value and a real one???
     private final double magnitude;
     private final U unit;
 
@@ -60,7 +63,7 @@ public class Measure<U extends Unit> {
             exponent++;
             formattedValue = ("%." + sigFigs + "g").formatted(value);
         }
-        return ("%s · 10^%s %s").formatted(formattedValue, exponent, unit.name);
+        return ("%s × 10^%s %s").formatted(formattedValue, exponent, unit.name);
     }
 
 }
