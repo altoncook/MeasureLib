@@ -1,4 +1,4 @@
-package net.altoncook.measurelib.unit;
+package net.altoncook.measurelib.unit.convert;
 
 import java.util.function.DoubleFunction;
 

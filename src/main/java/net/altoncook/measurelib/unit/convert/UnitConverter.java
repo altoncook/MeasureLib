@@ -1,4 +1,4 @@
-package net.altoncook.measurelib.unit;
+package net.altoncook.measurelib.unit.convert;
 
 public record UnitConverter(
         UnitConverterFunction toBase,
@@ -12,6 +12,7 @@ public record UnitConverter(
 
     /**
      * Creates a UnitConverter with linear scaling.
+     *
      * @param scaleFactor factor that converts to base.
      */
     public static UnitConverter linear(double scaleFactor) {
@@ -21,6 +22,12 @@ public record UnitConverter(
         );
     }
 
+
+    /**
+     * Creates a UnitConverter with linear scaling and a constant offset.
+     *
+     * @param scaleFactor factor that converts to base.
+     */
     public static UnitConverter affine(double scaleFactor, double offsetToBase) {
         return new UnitConverter(
                 val -> val * scaleFactor + offsetToBase,
@@ -30,6 +37,9 @@ public record UnitConverter(
         );
     }
 
+    /**
+     * Creates the identity UnitConverter that is the same as the base.
+     */
     public static UnitConverter identity() {
         return new UnitConverter(i -> i, i -> i);
     }

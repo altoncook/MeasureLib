@@ -1,13 +1,15 @@
 package net.altoncook.measurelib.test;
 
+import net.altoncook.measurelib.measure.contant.Constants;
 import net.altoncook.measurelib.measure.ComplexMeasure;
 import net.altoncook.measurelib.measure.Measure;
+import net.altoncook.measurelib.measure.notation.ScientificNotation;
 import net.altoncook.measurelib.unit.compound.CompoundUnit;
 import net.altoncook.measurelib.unit.dimensions.DistanceUnit;
 import net.altoncook.measurelib.unit.dimensions.MassUnit;
 import org.junit.jupiter.api.Test;
-import static net.altoncook.measurelib.test.Utils.registerTestEquals;
-import static net.altoncook.measurelib.test.Utils.space;
+
+import static net.altoncook.measurelib.test.Utils.*;
 import static net.altoncook.measurelib.unit.BasicUnits.*;
 import static net.altoncook.measurelib.unit.BasicUnits.FEET;
 import static net.altoncook.measurelib.unit.BasicUnits.INCHES;
@@ -18,6 +20,7 @@ class UnitTest {
 
     @Test
     void testUnitToString() {
+        // TODO: do something to this to actually test things correctly
 
         // checks rounding and sig figs
         Measure<DistanceUnit> dist = INCHES.of(9.999);
@@ -32,7 +35,7 @@ class UnitTest {
         registerTestEquals("9.993246000 × 10^-3 seconds", MILLISECONDS.of(9.993246).in(SECONDS).sci(10));
         space();
 
-        // TODO: add all units
+        // TODO: add all units?
         registerTestEquals("meter, meters (m)", METERS.toString());
         registerTestEquals("kilogram, kilograms (kg)", KILOGRAMS.toString());
         registerTestEquals("inch, inches (in)", INCHES.toString());
@@ -45,10 +48,20 @@ class UnitTest {
         Measure<CompoundUnit> carSpeed = METERS.per(SECONDS.times(GRAMS)).of(234);
 
         System.out.println(carSpeed);
-        System.out.println(METERS.per(GRAMS.times(SECONDS)));
+        var fish = METERS.per(GRAMS.times(SECONDS));
 
+        System.out.println(ScientificNotation.format(12345, 10, Constants.PI, METERS, false));
 
+        Measure<CompoundUnit> blob = new Measure<>(12345, fish, Constants.PI);
 
+        System.out.println(ScientificNotation.format(blob, 3, true));
+        System.out.println(ScientificNotation.format(blob, 3, false));
+        System.out.println(ScientificNotation.format(blob));
 
+        Measure<DistanceUnit> foo = METERS.of(1);
+        System.out.println(foo);
+
+        Measure<DistanceUnit> bar = METERS.of(1, Constants.PI);
+        System.out.println(bar.sci(3, true));
     }
 }

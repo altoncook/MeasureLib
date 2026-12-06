@@ -1,32 +1,51 @@
 package net.altoncook.measurelib.measure;
 
+import net.altoncook.measurelib.measure.contant.Constant;
+import net.altoncook.measurelib.measure.notation.ScientificNotation;
 import net.altoncook.measurelib.unit.Unit;
-
-import java.math.BigDecimal;
-
 
 /**
  * Represents a {@link Unit} and the amount of it as a magnitude.
+ *
  * @param <U> Dimension of the unit e.g. {@link net.altoncook.measurelib.unit.dimensions.DistanceUnit}, {@link net.altoncook.measurelib.unit.dimensions.MassUnit}.
  */
-public class Measure<U extends Unit> {
+public class Measure<U extends Unit<U>> {
     // TODO: Combine Complex Measure and Measure into one by making a class that hold can hold a complex value and a real one???
     private final double magnitude;
     private final U unit;
+    private final Constant constant;
 
     public Measure(double magnitude, U unit) {
         this.magnitude = magnitude;
         this.unit = unit;
+        this.constant = null;
+    }
+
+    public Measure(double magnitude, U unit, Constant constant) {
+        this.magnitude = magnitude;
+        this.unit = unit;
+        this.constant = constant;
     }
 
     public Measure<U> in(U other) {
         // if the other unit is the same as this unit, just return this
-        if (other == unit) {
+        if (other == this.unit) {
             return this;
         }
-        return new Measure<>(other.fromBaseUnit(unit.toBaseUnit(magnitude)), other);
+        return new Measure<>(other.fromBaseUnit(this.unit.toBaseUnit(this.magnitude)), other);
     }
 
+    public Measure<U> inTerms(Constant constant) {
+        double normalized = (this.constant != null)
+                ? this.constant.normalize(this.magnitude)
+                : this.magnitude;
+
+        double correctedMagnitude = (constant != null)
+                ? constant.convert(normalized)
+                : normalized;
+
+        return new Measure<>(correctedMagnitude, this.unit, constant);
+    }
 
     /**
      * Gets the magnitude of the Measure. Note this does not convert it to the base unit.
@@ -34,11 +53,15 @@ public class Measure<U extends Unit> {
      * @return Magnitude of the Measure in terms of its unit.
      */
     public double get() {
-        return magnitude;
+        return this.magnitude;
     }
 
     public U getUnit() {
-        return unit;
+        return this.unit;
+    }
+
+    public Constant getConstant() {
+        return this.constant;
     }
 
     @Override
@@ -46,25 +69,11 @@ public class Measure<U extends Unit> {
         return sci(3);
     }
 
-    /**
-     * Turns this measure into scientific notation. The value is stored in floating point, so there will be floating point imprecision.
-     *
-     * @param sigFigs number of significant figures to show.
-     * @return String representation in scientific notation.
-     */
     public String sci(int sigFigs) {
-        int exponent = (int) Math.floor(Math.log10(Math.abs(magnitude)));
-        double value = Math.round(magnitude * Math.pow(10, sigFigs - 1) / Math.pow(10, exponent)) / Math.pow(10, sigFigs - 1);
-        String formattedValue = ("%." + sigFigs + "g").formatted(value);
-
-        // if the rounding made the number 10 or -10, recalculate
-        if (Math.abs(Double.parseDouble(formattedValue)) >= 10.0) {
-            value /= 10.0;
-            exponent++;
-            formattedValue = ("%." + sigFigs + "g").formatted(value);
-        }
-        return ("%s × 10^%s %s").formatted(formattedValue, exponent, unit.name);
+        return ScientificNotation.format(this, sigFigs);
     }
 
+    public String sci(int sigFigs, boolean useSymbols) {
+        return ScientificNotation.format(this, sigFigs, useSymbols);
+    }
 }
-

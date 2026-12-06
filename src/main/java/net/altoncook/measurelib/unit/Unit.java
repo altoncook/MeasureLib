@@ -1,21 +1,23 @@
 package net.altoncook.measurelib.unit;
 
 import net.altoncook.measurelib.measure.Measure;
+import net.altoncook.measurelib.measure.contant.Constant;
 import net.altoncook.measurelib.unit.compound.CompoundUnit;
+import net.altoncook.measurelib.unit.convert.UnitConverter;
 
 import java.util.Map;
 import java.util.Objects;
 
-public abstract class Unit {
+public abstract class Unit<U extends Unit<U>> {
     public final String name; // Human-readable name of the unit. should be plural,ve.g. meters
     public final String nameSingle; // Human-readable name of the unit singular, e.g. meter
     public final String symbol; // Symbol of the unit. e.g. m, mm, s, K
 
-    private final Unit baseUnit; // Base unit this unit is connected to. will be null if this is a base unit
+    private final Unit<U> baseUnit; // Base unit this unit is connected to. will be null if this is a base unit
 
     private final UnitConverter converter; // Converts to and from the base unit
 
-    public Unit(String name, String nameSingle, String symbol, Unit baseUnit, UnitConverter converter) {
+    public Unit(String name, String nameSingle, String symbol, Unit<U> baseUnit, UnitConverter converter) {
         this.name = name;
         this.nameSingle = nameSingle;
         this.symbol = symbol;
@@ -23,7 +25,7 @@ public abstract class Unit {
         this.converter = converter;
     }
 
-    protected Unit(String name, String nameSingle, String symbol, Unit baseUnit, double scaleFactor) {
+    protected Unit(String name, String nameSingle, String symbol, Unit<U> baseUnit, double scaleFactor) {
         this.name = name;
         this.nameSingle = nameSingle;
         this.symbol = symbol;
@@ -31,18 +33,29 @@ public abstract class Unit {
         this.converter = UnitConverter.linear(scaleFactor);
     }
 
-    public Unit getBaseUnit() {
+    public Unit<U> getBaseUnit() {
         return this.baseUnit;
     }
 
-    abstract public Measure<?> of(double magnitude);
+    @SuppressWarnings("unchecked")
+    protected final U self() {
+        return (U) this;
+    }
 
-    public CompoundUnit times(Unit other) {
+    public Measure<U> of(double magnitude) {
+        return new Measure<>(magnitude, self());
+    }
+
+    public Measure<U> of(double magnitude, Constant constant) {
+        return new Measure<>(magnitude, self(), constant);
+    }
+
+    public CompoundUnit times(Unit<?> other) {
         Objects.requireNonNull(other, "Unit cannot be null");
         return CompoundUnit.from(Map.of(this, 1.0)).times(other);
     }
 
-    public CompoundUnit per(Unit other) {
+    public CompoundUnit per(Unit<?> other) {
         Objects.requireNonNull(other, "Unit cannot be null");
         return CompoundUnit.from(Map.of(this, 1.0)).per(other);
     }

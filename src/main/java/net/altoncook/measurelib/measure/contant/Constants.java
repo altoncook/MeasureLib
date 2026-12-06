@@ -1,4 +1,4 @@
-package net.altoncook.measurelib.contant;
+package net.altoncook.measurelib.measure.contant;
 
 public class Constants {
     /**
@@ -12,11 +12,13 @@ public class Constants {
     /**
      * Euler's number (e), equal to (1 + 1/<i>n</i>)<sup><i>n</i></sup> as <i>n</i> grows to infinity.
      */
-    public static final Constant E = new Constant("Euler's number", "e", Math.E);
+    public static final Constant E = new Constant("e", "e", Math.E);
     /**
      * The golden ratio (&phi;), equal to (1 + &radic;5) / 2.
-     * */
-    public static final Constant PHI = new Constant("golden ratio", "φ", (1 + Math.sqrt(5)) / 2);
+     *
+     */
+    public static final Constant PHI = new Constant("phi", "φ", (1 + Math.sqrt(5)) / 2);
 
-    private Constants() {}
+    private Constants() {
+    }
 }
