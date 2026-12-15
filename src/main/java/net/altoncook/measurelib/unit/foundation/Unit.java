@@ -90,6 +90,6 @@ public abstract class Unit<U extends Unit<U>> {
 
     @Override
     public String toString() {
-        return "%s, %s (%s)".formatted(this.nameSingle, this.name, this.symbol);
+        return "%s, %s (%s)".formatted(this.name, this.nameSingle, this.symbol);
     }
 }

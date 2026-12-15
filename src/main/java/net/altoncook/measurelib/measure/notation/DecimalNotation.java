@@ -4,6 +4,10 @@ import net.altoncook.measurelib.measure.Measure;
 import net.altoncook.measurelib.measure.constant.Constant;
 import net.altoncook.measurelib.unit.foundation.Unit;
 
+import java.math.BigDecimal;
+import java.math.MathContext;
+import java.math.RoundingMode;
+
 public class DecimalNotation {
     // I could probably make a common notation class but that seems like work
 
@@ -44,6 +48,26 @@ public class DecimalNotation {
     }
 
     private static String convertToString(double value, int sigFigs) {
-        return ("%." + sigFigs + "g").formatted(value);
+        // kinda hideous code here
+
+        if (Double.isNaN(value) || Double.isInfinite(value)) {
+            return Double.toString(value);
+        }
+
+        // hardcode rounding behavior for 0
+        if (value == 0.0) {
+            return "0" + (sigFigs > 1 ? "." + "0".repeat(sigFigs - 1) : "");
+        }
+
+        BigDecimal bd = BigDecimal.valueOf(value)
+                .round(new MathContext(sigFigs, RoundingMode.HALF_UP));
+
+        int exponent = bd.precision() - bd.scale() - 1;
+        int targetScale = sigFigs - 1 - exponent;
+
+        if (targetScale > 0) {
+            bd = bd.setScale(targetScale, RoundingMode.HALF_UP);
+        }
+        return bd.toPlainString();
     }
 }

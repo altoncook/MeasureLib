@@ -2,88 +2,77 @@ package net.altoncook.measurelib.test;
 
 import net.altoncook.measurelib.measure.constant.Constants;
 import net.altoncook.measurelib.measure.Measure;
-import net.altoncook.measurelib.measure.notation.ScientificNotation;
-import net.altoncook.measurelib.unit.foundation.compound.CompoundUnit;
-import net.altoncook.measurelib.unit.derived.dimensions.ScalarUnit;
-import net.altoncook.measurelib.unit.derived.dimensions.si.DistanceUnit;
 import org.junit.jupiter.api.Test;
 
 import static net.altoncook.measurelib.test.Utils.*;
 import static net.altoncook.measurelib.unit.derived.Units.Distance.*;
+import static net.altoncook.measurelib.unit.derived.Units.ElectricCurrent.*;
 import static net.altoncook.measurelib.unit.derived.Units.Mass.*;
-import static net.altoncook.measurelib.unit.derived.Units.Scalar.PERCENT;
 import static net.altoncook.measurelib.unit.derived.Units.Temperature.*;
 import static net.altoncook.measurelib.unit.derived.Units.Time.*;
 
 class UnitTest {
 
     @Test
-    void testUnitToString() {
-        // TODO: Do something to this to actually test things correctly
-
-        // checks rounding and sig figs
-        Measure<DistanceUnit> dist = INCHES.of(9.999);
-        registerTestEquals("1.00 × 10^1 in", dist.sci());
-        registerTestEquals("9.999 × 10^0 in", dist.sci(4));
-        registerTestEquals("2.54 × 10^-1 m", dist.in(METERS).sci());
-        Measure<DistanceUnit> dist2 = FEET.of(10);
-        registerTestEquals("1.00 × 10^1 ft", dist2.sci());
-        registerTestEquals("1.00 × 10^1 ft", dist2.sci());
-        registerTestEquals("1.20 × 10^2 in", dist2.in(INCHES).sci());
-        registerTestEquals("1.00 × 10^1 ft", dist2.in(FEET).sci());
-        registerTestEquals("9.993246000 × 10^-3 s", MILLISECONDS.of(9.993246).in(SECONDS).sci(10));
+    void rounding() {
+        registerTest("rounding");
+        var dist = METERS.of(9.999);
+        registerTestEquals("1.00 × 10^1 m", dist.sci(3));
+        registerTestEquals("9.999 × 10^0 m", dist.sci(4));
         space();
 
-        // TODO: Add all units?
-        registerTestEquals("meter, meters (m)", METERS.toString());
-        registerTestEquals("kilogram, kilograms (kg)", KILOGRAMS.toString());
-        registerTestEquals("inch, inches (in)", INCHES.toString());
-        registerTestEquals("foot, feet (ft)", FEET.toString());
+        registerTestEquals("10.0 m", dist.decimal(3));
+        registerTestEquals("9.999 m", dist.decimal(4));
+        space();
+    }
+
+    @Test
+    void unitToString() {
+        registerTest("unitToString");
+        registerTestEquals("meters, meter (m)", METERS.toString());
+        registerTestEquals("kilograms, kilogram (kg)", KILOGRAMS.toString());
+        registerTestEquals("amperes, ampere (A)", AMPERES.toString());
+        registerTestEquals("feet, foot (ft)", FEET.toString());
+        space();
+    }
+
+    @Test
+    void temperature() {
+        registerTest("temperature");
+
+        var freezingTemp = KELVIN.of(273.15);
+        registerTestEquals("273.15 K", freezingTemp.in(KELVIN).decimal(5));
+        registerTestEquals("0.0000 °C", freezingTemp.in(CELSIUS).decimal(5));
+        registerTestEquals("32.000 °F", freezingTemp.in(FAHRENHEIT).decimal(5));
         space();
 
-        Measure<CompoundUnit> carSpeed = METERS.per(SECONDS.times(GRAMS)).of(234);
+        var boilingTemp = CELSIUS.of(100);
+        registerTestEquals("373.15 K", boilingTemp.in(KELVIN).decimal(5));
+        registerTestEquals("100.00 °C", boilingTemp.in(CELSIUS).decimal(5));
+        registerTestEquals("212.00 °F", boilingTemp.in(FAHRENHEIT).decimal(5));
+        space();
 
-        System.out.println(carSpeed);
-        var fish = METERS.per(GRAMS.times(SECONDS));
+        var roomTemp = CELSIUS.of(20);
+        registerTestEquals("293.15 K", roomTemp.in(KELVIN).decimal(5));
+        registerTestEquals("20.000 °C", roomTemp.in(CELSIUS).decimal(5));
+        registerTestEquals("68.000 °F", roomTemp.in(FAHRENHEIT).decimal(5));
+        space();
+    }
 
-        System.out.println(ScientificNotation.format(12345, 10, Constants.PI, METERS, false));
+    @Test
+    void compoundUnit() {
+        registerTest("compoundUnit");
 
-        Measure<CompoundUnit> blob = new Measure<>(12345, fish, Constants.PI);
+        var carSpeedPerGram = METERS.per(SECONDS.times(GRAMS)).of(234);
+        var TruckSpeedPerGram = METERS.per(GRAMS.times(SECONDS)).of(234);
+        registerTestEquals("234 m / (s·g)", carSpeedPerGram.decimal());
+        registerTestEquals("234 m / (s·g)", TruckSpeedPerGram.decimal());
 
-        System.out.println(ScientificNotation.format(blob, 3, true));
-        System.out.println(ScientificNotation.format(blob, 3, false));
-        System.out.println(blob.sci());
+        space();
 
-        Measure<DistanceUnit> foo = METERS.of(1);
-        System.out.println(foo);
-
-        Measure<DistanceUnit> bar = METERS.of(1, Constants.PI);
-        System.out.println(bar.sci(3, true));
-
-        Measure<ScalarUnit> hao = PERCENT.of(1234);
-        System.out.println(hao.sci(true));
-        var hun = METERS.of(1 / 100D);
-
-        System.out.println(hun);
-
-        System.out.println(hun.in(CENTIMETERS));
-
-        var freezingPoint = KELVIN.of(273.15);
-
-        System.out.println("kelvin: " + freezingPoint.sci(true));
-        System.out.println("celsius: " + freezingPoint.in(CELSIUS).sci(true));
-        System.out.println("fahrenheit: " + freezingPoint.in(FAHRENHEIT).sci(true));
-
-        var boilingPoint = CELSIUS.of(100);
-
-        System.out.println("kelvin: " + boilingPoint.in(KELVIN).sci(true));
-        System.out.println("celsius: " + boilingPoint.in(CELSIUS).sci(true));
-        System.out.println("fahrenheit: " + boilingPoint.in(FAHRENHEIT).sci(true));
-
-        System.out.println("kelvin: " + boilingPoint.in(KELVIN).decimal());
-        System.out.println("celsius: " + boilingPoint.in(CELSIUS).sci());
-        System.out.println("fahrenheit: " + boilingPoint.in(FAHRENHEIT).sci());
-
-
+        var blob = new Measure<>(12345, KILOMETER.per(KILOGRAMS), Constants.PI);
+        registerTestEquals("12300 π km / kg", blob.decimal(true));
+        registerTestEquals("12300 pi kilometers per kilogram", blob.decimal(false));
+        space();
     }
 }

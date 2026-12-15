@@ -13,7 +13,7 @@ import net.altoncook.measurelib.unit.derived.dimensions.si.MassUnit;
  * @param <U> Dimension of the unit e.g. {@link DistanceUnit}, {@link MassUnit}.
  */
 public class Measure<U extends Unit<U>> {
-    // TODO: Combine Complex Measure and Measure into one by making a class that hold can hold a complex value and a real one???
+    // TODO: change magnitudes from doubles to BigDecimal
     private final double magnitude;
     private final U unit;
     private final Constant constant;
