@@ -1,9 +1,9 @@
-package net.altoncook.measurelib.unit;
+package net.altoncook.measurelib.unit.foundation;
 
 import net.altoncook.measurelib.measure.Measure;
-import net.altoncook.measurelib.measure.contant.Constant;
-import net.altoncook.measurelib.unit.compound.CompoundUnit;
-import net.altoncook.measurelib.unit.convert.UnitConverter;
+import net.altoncook.measurelib.measure.constant.Constant;
+import net.altoncook.measurelib.unit.foundation.compound.CompoundUnit;
+import net.altoncook.measurelib.unit.foundation.convert.UnitConverter;
 
 import java.util.Map;
 import java.util.Objects;

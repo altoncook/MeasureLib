@@ -1,4 +1,4 @@
-package net.altoncook.measurelib.unit.convert;
+package net.altoncook.measurelib.unit.foundation.convert;
 
 public record UnitConverter(
         UnitConverterFunction toBase,

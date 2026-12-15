@@ -1,12 +1,23 @@
-package net.altoncook.measurelib.measure;
+// TODO: Truly implement
 
-import net.altoncook.measurelib.unit.Unit;
+ package net.altoncook.measurelib.measure;
+
+
+import net.altoncook.measurelib.unit.foundation.Unit;
+
+public class ComplexMeasure<U extends Unit<U>> {
+
+}
+/*
+import net.altoncook.measurelib.unit.foundation.Unit;
+import net.altoncook.measurelib.unit.derived.dimensions.si.DistanceUnit;
+import net.altoncook.measurelib.unit.derived.dimensions.si.MassUnit;
 
 /**
  * Represents a {@link Unit} and the amount of it as a complex magnitude.
  *
- * @param <U> Dimension of the unit e.g. {@link net.altoncook.measurelib.unit.dimensions.DistanceUnit}, {@link net.altoncook.measurelib.unit.dimensions.MassUnit}.
- */
+ * @param <U> Dimension of the unit e.g. {@link DistanceUnit}, {@link MassUnit}.
+ *
 public class ComplexMeasure<U extends Unit<U>> {
     private final double realMagnitude;
     private final double imaginaryMagnitude;
@@ -24,6 +35,7 @@ public class ComplexMeasure<U extends Unit<U>> {
     }
 
     public String sci(int sigFigs) {
+        // TODO: Rework to include the ScientificNotation class
         String realStr = new Measure<>(realMagnitude, unit).sci(sigFigs).replace(" " + unit.name, "");
         String imaginaryStr = new Measure<>(Math.abs(imaginaryMagnitude), unit).sci(sigFigs).replace(" " + unit.name, "");
         String sign = imaginaryMagnitude < 0 ? "-" : "+";
@@ -31,3 +43,4 @@ public class ComplexMeasure<U extends Unit<U>> {
         return "(%s %s %si) %s".formatted(realStr, sign, imaginaryStr, unit.name);
     }
 }
+*/

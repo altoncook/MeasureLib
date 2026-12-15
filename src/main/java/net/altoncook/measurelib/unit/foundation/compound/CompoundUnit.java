@@ -1,6 +1,6 @@
-package net.altoncook.measurelib.unit.compound;
+package net.altoncook.measurelib.unit.foundation.compound;
 
-import net.altoncook.measurelib.unit.Unit;
+import net.altoncook.measurelib.unit.foundation.Unit;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 
 public class CompoundUnit extends Unit<CompoundUnit> {
 
-    // TODO: rewrite this class and split it up
+    // TODO: Rewrite this class and split it up
     private static final Map<Map<Unit<?>, Double>, CompoundUnit> CACHE = new ConcurrentHashMap<>();
 
     private final Map<Unit<?>, Double> units; // All units and corresponding powers included for this unit

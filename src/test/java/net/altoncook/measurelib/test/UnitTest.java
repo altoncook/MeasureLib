@@ -1,26 +1,27 @@
 package net.altoncook.measurelib.test;
 
-import net.altoncook.measurelib.measure.contant.Constants;
+import net.altoncook.measurelib.MeasureLib;
+import net.altoncook.measurelib.measure.constant.Constants;
 import net.altoncook.measurelib.measure.ComplexMeasure;
 import net.altoncook.measurelib.measure.Measure;
 import net.altoncook.measurelib.measure.notation.ScientificNotation;
-import net.altoncook.measurelib.unit.compound.CompoundUnit;
-import net.altoncook.measurelib.unit.dimensions.DistanceUnit;
-import net.altoncook.measurelib.unit.dimensions.MassUnit;
+import net.altoncook.measurelib.unit.foundation.compound.CompoundUnit;
+import net.altoncook.measurelib.unit.derived.dimensions.ScalarUnit;
+import net.altoncook.measurelib.unit.derived.dimensions.si.DistanceUnit;
 import org.junit.jupiter.api.Test;
 
 import static net.altoncook.measurelib.test.Utils.*;
-import static net.altoncook.measurelib.unit.BasicUnits.*;
-import static net.altoncook.measurelib.unit.BasicUnits.FEET;
-import static net.altoncook.measurelib.unit.BasicUnits.INCHES;
-import static net.altoncook.measurelib.unit.BasicUnits.MILLISECONDS;
-import static net.altoncook.measurelib.unit.BasicUnits.SECONDS;
+import static net.altoncook.measurelib.unit.derived.Units.Distance.*;
+import static net.altoncook.measurelib.unit.derived.Units.Mass.*;
+import static net.altoncook.measurelib.unit.derived.Units.Scalar.PERCENT;
+import static net.altoncook.measurelib.unit.derived.Units.Temperature.*;
+import static net.altoncook.measurelib.unit.derived.Units.Time.*;
 
 class UnitTest {
 
     @Test
     void testUnitToString() {
-        // TODO: do something to this to actually test things correctly
+        // TODO: Do something to this to actually test things correctly
 
         // checks rounding and sig figs
         Measure<DistanceUnit> dist = INCHES.of(9.999);
@@ -35,15 +36,12 @@ class UnitTest {
         registerTestEquals("9.993246000 × 10^-3 seconds", MILLISECONDS.of(9.993246).in(SECONDS).sci(10));
         space();
 
-        // TODO: add all units?
+        // TODO: Add all units?
         registerTestEquals("meter, meters (m)", METERS.toString());
         registerTestEquals("kilogram, kilograms (kg)", KILOGRAMS.toString());
         registerTestEquals("inch, inches (in)", INCHES.toString());
         registerTestEquals("foot, feet (ft)", FEET.toString());
         space();
-
-        ComplexMeasure<MassUnit> bob = new ComplexMeasure<>(9867245, -80000000, GRAMS);
-        System.out.println(bob);
 
         Measure<CompoundUnit> carSpeed = METERS.per(SECONDS.times(GRAMS)).of(234);
 
@@ -63,5 +61,25 @@ class UnitTest {
 
         Measure<DistanceUnit> bar = METERS.of(1, Constants.PI);
         System.out.println(bar.sci(3, true));
+
+        Measure<ScalarUnit> hao = PERCENT.of(1234);
+        System.out.println(hao.sci(true));
+        var hun = METERS.of(1 / 100D);
+
+        System.out.println(hun);
+
+        System.out.println(hun.in(CENTIMETERS));
+
+        var freezingPoint = KELVIN.of(273.15);
+
+        System.out.println("kelvin: " + freezingPoint.sci(true));
+        System.out.println("celsius: " + freezingPoint.in(CELSIUS).sci(true));
+        System.out.println("fahrenheit: " + freezingPoint.in(FAHRENHEIT).sci(true));
+
+        var boilingPoint = CELSIUS.of(100);
+
+        System.out.println("kelvin: " + boilingPoint.in(KELVIN).sci(true));
+        System.out.println("celsius: " + boilingPoint.in(CELSIUS).sci(true));
+        System.out.println("fahrenheit: " + boilingPoint.in(FAHRENHEIT).sci(true));
     }
 }

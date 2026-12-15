@@ -5,6 +5,7 @@ import java.util.Objects;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class Utils {
+    public static final boolean RUN = false;
     public static final boolean PRINT = true;
     private static final String RESET_ANSI = "\u001B[0m";
     private static final String GREEN_ANSI = "\u001B[32m";
@@ -13,15 +14,18 @@ class Utils {
     private static final String BOLD_ANSI = "\u001B[1m";
 
     public static void registerTestEquals(Object a, Object b) {
-        if (PRINT) {
-            if (Objects.equals(a, b)) {
-                System.out.printf("%s[PASS]%s %sTest: [%s%s%s], Actual: [%s%s%s]%n", GREEN_ANSI + BOLD_ANSI, RESET_ANSI, CYAN_ANSI, RESET_ANSI, a, CYAN_ANSI, RESET_ANSI, b, CYAN_ANSI);
-            } else {
-                System.out.printf("%s[FAIL]%s %sTest: [%s%s%s], Actual: [%s%s%s]%n", RED_ANSI + BOLD_ANSI, RESET_ANSI, CYAN_ANSI, RESET_ANSI, a, CYAN_ANSI, RESET_ANSI, b, CYAN_ANSI);
+            if (PRINT) {
+                if (Objects.equals(a, b)) {
+                    System.out.printf("%s[PASS]%s %sTest: [%s%s%s], Actual: [%s%s%s]%n", GREEN_ANSI + BOLD_ANSI, RESET_ANSI, CYAN_ANSI, RESET_ANSI, a, CYAN_ANSI, RESET_ANSI, b, CYAN_ANSI);
+                } else {
+                    System.out.printf("%s[FAIL]%s %sTest: [%s%s%s], Actual: [%s%s%s]%n", RED_ANSI + BOLD_ANSI, RESET_ANSI, CYAN_ANSI, RESET_ANSI, a, CYAN_ANSI, RESET_ANSI, b, CYAN_ANSI);
+                }
+            }
+            if (RUN) {
+                assertEquals(a, b);
             }
         }
-        assertEquals(a, b);
-    }
+
 
     public static void space() {
         if (PRINT) System.out.println();

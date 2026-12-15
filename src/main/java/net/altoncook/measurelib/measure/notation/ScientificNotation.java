@@ -1,8 +1,8 @@
 package net.altoncook.measurelib.measure.notation;
 
 import net.altoncook.measurelib.measure.Measure;
-import net.altoncook.measurelib.measure.contant.Constant;
-import net.altoncook.measurelib.unit.Unit;
+import net.altoncook.measurelib.measure.constant.Constant;
+import net.altoncook.measurelib.unit.foundation.Unit;
 
 public class ScientificNotation {
     public static final String FORMAT = "%s × 10^%s %s";
@@ -16,7 +16,7 @@ public class ScientificNotation {
      * @param useSymbols Whether to use unit symbols or name.
      * @return string representation of scientific notation.
      */
-    public static String format(double rawValue, int sigFigs, Constant constant, Unit unit, boolean useSymbols) {
+    public static String format(double rawValue, int sigFigs, Constant constant, Unit<?> unit, boolean useSymbols) {
         int exponent = getExponent(rawValue);
         double value = getScaledValue(rawValue, exponent, sigFigs);
 
@@ -31,7 +31,7 @@ public class ScientificNotation {
         if (useSymbols) {
             unitRep = unit.symbol;
         } else {
-            if (Math.abs(Math.abs(rawValue) - 1D) < 1e-9) {
+            if (Math.abs(Math.abs(rawValue) - 1) < 1e-12) {
                 unitRep = unit.nameSingle;
             } else {
                 unitRep = unit.name;
@@ -66,7 +66,7 @@ public class ScientificNotation {
         return format(measure, sigFigs, shouldUseSymbols(measure.getUnit()));
     }
 
-    public static boolean shouldUseSymbols(Unit unit) {
+    public static boolean shouldUseSymbols(Unit<?> unit) {
         return unit.name.length() >= 15;
     }
 

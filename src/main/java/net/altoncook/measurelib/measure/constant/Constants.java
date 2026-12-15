@@ -1,4 +1,4 @@
-package net.altoncook.measurelib.measure.contant;
+package net.altoncook.measurelib.measure.constant;
 
 public class Constants {
     /**
@@ -15,7 +15,6 @@ public class Constants {
     public static final Constant E = new Constant("e", "e", Math.E);
     /**
      * The golden ratio (&phi;), equal to (1 + &radic;5) / 2.
-     *
      */
     public static final Constant PHI = new Constant("phi", "φ", (1 + Math.sqrt(5)) / 2);
 

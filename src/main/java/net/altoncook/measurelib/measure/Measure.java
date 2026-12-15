@@ -1,13 +1,15 @@
 package net.altoncook.measurelib.measure;
 
-import net.altoncook.measurelib.measure.contant.Constant;
+import net.altoncook.measurelib.measure.constant.Constant;
 import net.altoncook.measurelib.measure.notation.ScientificNotation;
-import net.altoncook.measurelib.unit.Unit;
+import net.altoncook.measurelib.unit.foundation.Unit;
+import net.altoncook.measurelib.unit.derived.dimensions.si.DistanceUnit;
+import net.altoncook.measurelib.unit.derived.dimensions.si.MassUnit;
 
 /**
  * Represents a {@link Unit} and the amount of it as a magnitude.
  *
- * @param <U> Dimension of the unit e.g. {@link net.altoncook.measurelib.unit.dimensions.DistanceUnit}, {@link net.altoncook.measurelib.unit.dimensions.MassUnit}.
+ * @param <U> Dimension of the unit e.g. {@link DistanceUnit}, {@link MassUnit}.
  */
 public class Measure<U extends Unit<U>> {
     // TODO: Combine Complex Measure and Measure into one by making a class that hold can hold a complex value and a real one???
@@ -75,5 +77,9 @@ public class Measure<U extends Unit<U>> {
 
     public String sci(int sigFigs, boolean useSymbols) {
         return ScientificNotation.format(this, sigFigs, useSymbols);
+    }
+
+    public String sci(boolean useSymbols) {
+        return ScientificNotation.format(this, 3, useSymbols);
     }
 }

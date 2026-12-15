@@ -1,4 +1,4 @@
-package net.altoncook.measurelib.measure.contant;
+package net.altoncook.measurelib.measure.constant;
 
 public final class Constant {
     public final String name;
