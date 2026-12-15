@@ -1,8 +1,6 @@
 package net.altoncook.measurelib.test;
 
-import net.altoncook.measurelib.MeasureLib;
 import net.altoncook.measurelib.measure.constant.Constants;
-import net.altoncook.measurelib.measure.ComplexMeasure;
 import net.altoncook.measurelib.measure.Measure;
 import net.altoncook.measurelib.measure.notation.ScientificNotation;
 import net.altoncook.measurelib.unit.foundation.compound.CompoundUnit;
@@ -25,15 +23,15 @@ class UnitTest {
 
         // checks rounding and sig figs
         Measure<DistanceUnit> dist = INCHES.of(9.999);
-        registerTestEquals("1.00 × 10^1 inches", dist.toString());
-        registerTestEquals("9.999 × 10^0 inches", dist.sci(4));
-        registerTestEquals("2.54 × 10^-1 meters", dist.in(METERS).toString());
+        registerTestEquals("1.00 × 10^1 in", dist.sci());
+        registerTestEquals("9.999 × 10^0 in", dist.sci(4));
+        registerTestEquals("2.54 × 10^-1 m", dist.in(METERS).sci());
         Measure<DistanceUnit> dist2 = FEET.of(10);
-        registerTestEquals("1.00 × 10^1 feet", dist2.toString());
-        registerTestEquals("1.00 × 10^1 feet", dist2.toString());
-        registerTestEquals("1.20 × 10^2 inches", dist2.in(INCHES).toString());
-        registerTestEquals("1.00 × 10^1 feet", dist2.in(FEET).toString());
-        registerTestEquals("9.993246000 × 10^-3 seconds", MILLISECONDS.of(9.993246).in(SECONDS).sci(10));
+        registerTestEquals("1.00 × 10^1 ft", dist2.sci());
+        registerTestEquals("1.00 × 10^1 ft", dist2.sci());
+        registerTestEquals("1.20 × 10^2 in", dist2.in(INCHES).sci());
+        registerTestEquals("1.00 × 10^1 ft", dist2.in(FEET).sci());
+        registerTestEquals("9.993246000 × 10^-3 s", MILLISECONDS.of(9.993246).in(SECONDS).sci(10));
         space();
 
         // TODO: Add all units?
@@ -54,7 +52,7 @@ class UnitTest {
 
         System.out.println(ScientificNotation.format(blob, 3, true));
         System.out.println(ScientificNotation.format(blob, 3, false));
-        System.out.println(ScientificNotation.format(blob));
+        System.out.println(blob.sci());
 
         Measure<DistanceUnit> foo = METERS.of(1);
         System.out.println(foo);
@@ -81,5 +79,11 @@ class UnitTest {
         System.out.println("kelvin: " + boilingPoint.in(KELVIN).sci(true));
         System.out.println("celsius: " + boilingPoint.in(CELSIUS).sci(true));
         System.out.println("fahrenheit: " + boilingPoint.in(FAHRENHEIT).sci(true));
+
+        System.out.println("kelvin: " + boilingPoint.in(KELVIN).decimal());
+        System.out.println("celsius: " + boilingPoint.in(CELSIUS).sci());
+        System.out.println("fahrenheit: " + boilingPoint.in(FAHRENHEIT).sci());
+
+
     }
 }

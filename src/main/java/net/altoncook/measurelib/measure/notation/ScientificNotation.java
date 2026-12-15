@@ -58,18 +58,6 @@ public class ScientificNotation {
         return format(measure.get(), sigFigs, measure.getConstant(), measure.getUnit(), useSymbols);
     }
 
-    public static String format(Measure<?> measure) {
-        return format(measure, 3, shouldUseSymbols(measure.getUnit()));
-    }
-
-    public static String format(Measure<?> measure, int sigFigs) {
-        return format(measure, sigFigs, shouldUseSymbols(measure.getUnit()));
-    }
-
-    public static boolean shouldUseSymbols(Unit<?> unit) {
-        return unit.name.length() >= 15;
-    }
-
     private static int getExponent(double value) {
         // Return 0 if the value is "weird"
         if (value == 0.0 || Double.isNaN(value) || Double.isInfinite(value)) return 0;

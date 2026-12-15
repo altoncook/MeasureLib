@@ -1,6 +1,7 @@
 package net.altoncook.measurelib.measure;
 
 import net.altoncook.measurelib.measure.constant.Constant;
+import net.altoncook.measurelib.measure.notation.DecimalNotation;
 import net.altoncook.measurelib.measure.notation.ScientificNotation;
 import net.altoncook.measurelib.unit.foundation.Unit;
 import net.altoncook.measurelib.unit.derived.dimensions.si.DistanceUnit;
@@ -68,18 +69,41 @@ public class Measure<U extends Unit<U>> {
 
     @Override
     public String toString() {
-        return sci(3);
+        if (Math.abs(this.magnitude) > 10000 || Math.abs(this.magnitude) < 0.0001) {
+            return sci();
+        }
+        return decimal();
     }
 
-    public String sci(int sigFigs) {
-        return ScientificNotation.format(this, sigFigs);
+    public String decimal(int sigFigs, boolean useSymbols) {
+        return DecimalNotation.format(this, sigFigs, useSymbols);
+    }
+
+    public String decimal(int sigFigs) {
+        return decimal(sigFigs, true);
+    }
+
+    public String decimal(boolean useSymbols) {
+        return decimal(3, useSymbols);
+    }
+
+    public String decimal() {
+        return decimal(3);
     }
 
     public String sci(int sigFigs, boolean useSymbols) {
         return ScientificNotation.format(this, sigFigs, useSymbols);
     }
 
+    public String sci(int sigFigs) {
+        return sci(sigFigs, true);
+    }
+
     public String sci(boolean useSymbols) {
-        return ScientificNotation.format(this, 3, useSymbols);
+        return sci(3, useSymbols);
+    }
+
+    public String sci() {
+        return sci(3);
     }
 }
