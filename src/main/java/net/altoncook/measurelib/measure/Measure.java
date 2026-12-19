@@ -3,9 +3,9 @@ package net.altoncook.measurelib.measure;
 import net.altoncook.measurelib.measure.constant.Constant;
 import net.altoncook.measurelib.measure.notation.DecimalNotation;
 import net.altoncook.measurelib.measure.notation.ScientificNotation;
-import net.altoncook.measurelib.unit.foundation.Unit;
 import net.altoncook.measurelib.unit.derived.dimensions.si.DistanceUnit;
 import net.altoncook.measurelib.unit.derived.dimensions.si.MassUnit;
+import net.altoncook.measurelib.unit.foundation.Unit;
 
 /**
  * Represents a {@link Unit} and the amount of it as a magnitude.

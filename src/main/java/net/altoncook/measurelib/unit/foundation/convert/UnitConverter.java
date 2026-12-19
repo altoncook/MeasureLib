@@ -1,5 +1,7 @@
 package net.altoncook.measurelib.unit.foundation.convert;
 
+import java.util.function.DoubleFunction;
+
 public record UnitConverter(
         UnitConverterFunction toBase,
         UnitConverterFunction fromBase,
@@ -41,5 +43,8 @@ public record UnitConverter(
      */
     public static UnitConverter identity() {
         return new UnitConverter(i -> i, i -> i);
+    }
+
+    public interface UnitConverterFunction extends DoubleFunction<Double> {
     }
 }

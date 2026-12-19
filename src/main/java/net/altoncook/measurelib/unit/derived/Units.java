@@ -1,15 +1,18 @@
 package net.altoncook.measurelib.unit.derived;
 
 import net.altoncook.measurelib.measure.constant.Constants;
-import net.altoncook.measurelib.unit.derived.dimensions.DataUnit;
-import net.altoncook.measurelib.unit.derived.dimensions.prefixes.SIPrefixes;
-import net.altoncook.measurelib.unit.foundation.convert.UnitConverter;
-import net.altoncook.measurelib.unit.derived.dimensions.ScalarUnit;
 import net.altoncook.measurelib.unit.derived.dimensions.AngleUnit;
+import net.altoncook.measurelib.unit.derived.dimensions.DataUnit;
+import net.altoncook.measurelib.unit.derived.dimensions.ScalarUnit;
 import net.altoncook.measurelib.unit.derived.dimensions.si.*;
+import net.altoncook.measurelib.unit.derived.prefixes.SIPrefixes;
+import net.altoncook.measurelib.unit.foundation.convert.UnitConverter;
 
 public class Units {
     // TODO: Add easier way to build units off of each other, like having feet just be defined as 12 inches
+
+    private Units() {
+    }
 
     public static class Amount {
         public static final AmountUnit MOLES = AmountUnit.UNIT_MOLES;
@@ -20,12 +23,10 @@ public class Units {
 
         public static final DistanceUnit KILOMETER = SIPrefixes.KILO.applyTo(METERS, DistanceUnit::new);
         public static final DistanceUnit CENTIMETERS = SIPrefixes.CENTI.applyTo(METERS, DistanceUnit::new);
-        public static final DistanceUnit MILLIMETERS = SIPrefixes.MILLI.applyTo(METERS, DistanceUnit::new);
-
-        public static final DistanceUnit METRES = METERS;
         public static final DistanceUnit CENTIMETRES = CENTIMETERS;
+        public static final DistanceUnit MILLIMETERS = SIPrefixes.MILLI.applyTo(METERS, DistanceUnit::new);
         public static final DistanceUnit MILLIMETRES = MILLIMETERS;
-
+        public static final DistanceUnit METRES = METERS;
         public static final DistanceUnit INCHES = new DistanceUnit("inches", "inch", "in", UnitConverter.linear(0.0254D));
         public static final DistanceUnit FEET = new DistanceUnit("feet", "foot", "ft", UnitConverter.linear(0.3048D));
         public static final DistanceUnit MILE = new DistanceUnit("miles", "mile", "mi", UnitConverter.linear(1609.344D));
@@ -87,6 +88,4 @@ public class Units {
 
         public static final ScalarUnit PERCENT = new ScalarUnit("percent", "percent", "%", UnitConverter.linear(1 / 100D));
     }
-
-    private Units() {}
 }

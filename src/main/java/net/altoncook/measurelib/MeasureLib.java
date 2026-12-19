@@ -11,7 +11,7 @@ public class MeasureLib {
      */
     public enum SpellingStyle {
         US, // spelling used in the US
-        UK; // spelling used in the UK and most other English-speaking countries
+        UK // spelling used in the UK and most other English-speaking countries
     }
 
 }

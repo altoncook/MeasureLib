@@ -13,6 +13,9 @@ class Utils {
     private static final String CYAN_ANSI = "\u001B[36m";
     private static final String BOLD_ANSI = "\u001B[1m";
 
+    private Utils() {
+    }
+
     public static void registerTest(String name) {
         if (PRINT) System.out.println(CYAN_ANSI + " - " + name + " -" + RESET_ANSI);
     }
@@ -37,6 +40,4 @@ class Utils {
     public static void print(Object a) {
         if (PRINT) System.out.println(a);
     }
-
-    private Utils() {}
 }

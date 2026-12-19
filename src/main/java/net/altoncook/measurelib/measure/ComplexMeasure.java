@@ -1,6 +1,6 @@
 // TODO: Truly implement
 
- package net.altoncook.measurelib.measure;
+package net.altoncook.measurelib.measure;
 
 
 import net.altoncook.measurelib.unit.foundation.Unit;

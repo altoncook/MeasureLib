@@ -31,10 +31,9 @@ public class DecimalNotation {
             // Constant representation to use
             String constantRep;
             if (useSymbols) {
-                constantRep = constant.symbol;
-            }
-            else {
-                constantRep = constant.name;
+                constantRep = constant.symbol();
+            } else {
+                constantRep = constant.name();
             }
 
             return FORMAT_CONSTANT.formatted(convertToString(value, sigFigs), constantRep, unitRep);

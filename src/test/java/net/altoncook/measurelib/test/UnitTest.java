@@ -1,15 +1,16 @@
 package net.altoncook.measurelib.test;
 
-import net.altoncook.measurelib.measure.constant.Constants;
 import net.altoncook.measurelib.measure.Measure;
+import net.altoncook.measurelib.measure.constant.Constants;
 import org.junit.jupiter.api.Test;
 
 import static net.altoncook.measurelib.test.Utils.*;
 import static net.altoncook.measurelib.unit.derived.Units.Distance.*;
-import static net.altoncook.measurelib.unit.derived.Units.ElectricCurrent.*;
-import static net.altoncook.measurelib.unit.derived.Units.Mass.*;
+import static net.altoncook.measurelib.unit.derived.Units.ElectricCurrent.AMPERES;
+import static net.altoncook.measurelib.unit.derived.Units.Mass.GRAMS;
+import static net.altoncook.measurelib.unit.derived.Units.Mass.KILOGRAMS;
 import static net.altoncook.measurelib.unit.derived.Units.Temperature.*;
-import static net.altoncook.measurelib.unit.derived.Units.Time.*;
+import static net.altoncook.measurelib.unit.derived.Units.Time.SECONDS;
 
 class UnitTest {
 
