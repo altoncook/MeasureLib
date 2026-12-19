@@ -22,7 +22,6 @@ public record UnitConverter(
         );
     }
 
-
     /**
      * Creates a UnitConverter with linear scaling and a constant offset.
      *

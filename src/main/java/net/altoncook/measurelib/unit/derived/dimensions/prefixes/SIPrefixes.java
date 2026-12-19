@@ -3,7 +3,7 @@ package net.altoncook.measurelib.unit.derived.dimensions.prefixes;
 import net.altoncook.measurelib.unit.foundation.Prefix;
 
 /**
- * All prefixes defined by SI.
+ * Prefixes defined for SI.
  */
 public class SIPrefixes {
 
@@ -127,7 +127,6 @@ public class SIPrefixes {
      */
     public static Prefix QUECTO = create("quecto", "q", -30);
 
-    // helper function
     private static Prefix create(String name, String symbol, int power) {
         return new Prefix(name, symbol, Math.pow(10, power));
     }
