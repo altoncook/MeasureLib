@@ -1,4 +1,4 @@
-package net.altoncook.measurelib.unit.derived;
+package net.altoncook.measurelib.unit.derived.dimensions.prefixes;
 
 import net.altoncook.measurelib.unit.foundation.Prefix;
 
