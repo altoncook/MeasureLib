@@ -34,7 +34,7 @@ public abstract class Unit<U extends Unit<U>> {
     }
 
     public Unit<U> getBaseUnit() {
-        return this.baseUnit;
+        return this.baseUnit == null ? this : this.baseUnit;
     }
 
     @SuppressWarnings("unchecked")

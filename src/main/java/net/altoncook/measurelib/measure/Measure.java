@@ -51,11 +51,15 @@ public class Measure<U extends Unit<U>> {
     }
 
     /**
-     * Gets the magnitude of the Measure. Note this does not convert it to the base unit.
+     * Gets the magnitude of the Measure. Note this does not convert it to the base unit but does normalize it out of its constant.
      *
      * @return Magnitude of the Measure in terms of its unit.
      */
     public double get() {
+        return this.constant != null ? this.constant.normalize(this.magnitude) : this.magnitude;
+    }
+
+    public double getRaw() {
         return this.magnitude;
     }
 

@@ -43,7 +43,7 @@ public class DecimalNotation {
     }
 
     public static String format(Measure<?> measure, int sigFigs, boolean useSymbols) {
-        return format(measure.get(), sigFigs, measure.getConstant(), measure.getUnit(), useSymbols);
+        return format(measure.getRaw(), sigFigs, measure.getConstant(), measure.getUnit(), useSymbols);
     }
 
     private static String convertToString(double value, int sigFigs) {

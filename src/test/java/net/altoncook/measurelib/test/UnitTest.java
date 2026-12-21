@@ -2,6 +2,7 @@ package net.altoncook.measurelib.test;
 
 import net.altoncook.measurelib.measure.Measure;
 import net.altoncook.measurelib.measure.constant.Constants;
+import net.altoncook.measurelib.measure.function.derived.AddFunction;
 import org.junit.jupiter.api.Test;
 
 import static net.altoncook.measurelib.test.Utils.*;
@@ -75,5 +76,17 @@ class UnitTest {
         registerTestEquals("12300 π km / kg", blob.decimal(true));
         registerTestEquals("12300 pi kilometers per kilogram", blob.decimal(false));
         space();
+    }
+
+    @Test
+    void adding() {
+        registerTest("adding");
+
+        var boxLength = METERS.of(1.5);
+        var deskLength = METERS.of(3.0);
+
+        var combinedLength = new AddFunction().apply(boxLength, deskLength);
+
+        registerTestEquals("4.50 m", combinedLength.decimal(3));
     }
 }
