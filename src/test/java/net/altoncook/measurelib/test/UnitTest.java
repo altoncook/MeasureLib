@@ -3,13 +3,13 @@ package net.altoncook.measurelib.test;
 import net.altoncook.measurelib.measure.Measure;
 import net.altoncook.measurelib.measure.constant.Constants;
 import net.altoncook.measurelib.measure.function.derived.AddFunction;
+import net.altoncook.measurelib.measure.function.derived.MathFunctions;
 import org.junit.jupiter.api.Test;
 
 import static net.altoncook.measurelib.test.Utils.*;
 import static net.altoncook.measurelib.unit.derived.Units.Distance.*;
 import static net.altoncook.measurelib.unit.derived.Units.ElectricCurrent.AMPERES;
-import static net.altoncook.measurelib.unit.derived.Units.Mass.GRAMS;
-import static net.altoncook.measurelib.unit.derived.Units.Mass.KILOGRAMS;
+import static net.altoncook.measurelib.unit.derived.Units.Mass.*;
 import static net.altoncook.measurelib.unit.derived.Units.Temperature.*;
 import static net.altoncook.measurelib.unit.derived.Units.Time.SECONDS;
 
@@ -79,14 +79,27 @@ class UnitTest {
     }
 
     @Test
-    void adding() {
-        registerTest("adding");
+    void functions() {
+        registerTest("functions");
 
         var boxLength = METERS.of(1.5);
-        var deskLength = METERS.of(3.0);
+        var deskLength = METERS.of(6.0);
 
-        var combinedLength = new AddFunction().apply(boxLength, deskLength);
+        registerTestEquals("7.50 m", MathFunctions.ADD.apply(boxLength, deskLength).decimal());
+        registerTestEquals("-4.50 m", MathFunctions.SUBTRACT.apply(boxLength, deskLength).decimal());
+        registerTestEquals("9.00 m", MathFunctions.MULTIPLY.apply(boxLength, deskLength).decimal());
+        registerTestEquals("0.250 m", MathFunctions.DIVIDE.apply(boxLength, deskLength).decimal());
+        space();
 
-        registerTestEquals("4.50 m", combinedLength.decimal(3));
+        var bobHeight = METERS.of(1.4);
+        var timmyHeight = CENTIMETERS.of(1);
+
+        registerTestEquals("1.41 m", MathFunctions.ADD.apply(bobHeight, timmyHeight).decimal());
+        space();
+
+        var timmyWeight = MILLIGRAMS.of(142);
+
+        registerTestEquals(null, MathFunctions.ADD.apply(timmyWeight, timmyHeight));
+
     }
 }

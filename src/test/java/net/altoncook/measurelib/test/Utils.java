@@ -17,7 +17,7 @@ class Utils {
     }
 
     public static void registerTest(String name) {
-        if (PRINT) System.out.println(CYAN_ANSI + " - " + name + " -" + RESET_ANSI);
+        if (PRINT) System.out.println(CYAN_ANSI + " |- " + name + " -|" + RESET_ANSI);
     }
 
     public static void registerTestEquals(Object a, Object b) {
