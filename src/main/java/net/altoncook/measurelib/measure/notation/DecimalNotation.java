@@ -9,13 +9,11 @@ import java.math.MathContext;
 import java.math.RoundingMode;
 
 public class DecimalNotation {
-    // I could probably make a common notation class but that seems like work
-
     public static final String FORMAT = "%s %s";
     public static final String FORMAT_CONSTANT = "%s %s %s";
 
     public static String format(double value, int sigFigs, Constant constant, Unit<?> unit, boolean useSymbols) {
-        // Unit representation to use
+        // unit representation to use
         String unitRep;
         if (useSymbols) {
             unitRep = unit.symbol;
@@ -28,7 +26,7 @@ public class DecimalNotation {
         }
 
         if (constant != null) {
-            // Constant representation to use
+            // constant representation to use
             String constantRep;
             if (useSymbols) {
                 constantRep = constant.symbol();

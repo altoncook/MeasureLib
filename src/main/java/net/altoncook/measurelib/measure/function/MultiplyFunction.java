@@ -1,4 +1,4 @@
-package net.altoncook.measurelib.measure.function.derived;
+package net.altoncook.measurelib.measure.function;
 
 // TODO: allow unit conversion. Ex. 500 m / 10 s = 50 m / s
 public class MultiplyFunction extends BasicMathFunction {

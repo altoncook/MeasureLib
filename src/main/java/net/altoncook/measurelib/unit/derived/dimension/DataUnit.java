@@ -1,4 +1,4 @@
-package net.altoncook.measurelib.unit.derived.dimensions;
+package net.altoncook.measurelib.unit.derived.dimension;
 
 import net.altoncook.measurelib.unit.foundation.Unit;
 import net.altoncook.measurelib.unit.foundation.convert.UnitConverter;

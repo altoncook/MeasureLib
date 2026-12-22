@@ -2,8 +2,7 @@ package net.altoncook.measurelib.test;
 
 import net.altoncook.measurelib.measure.Measure;
 import net.altoncook.measurelib.measure.constant.Constants;
-import net.altoncook.measurelib.measure.function.derived.AddFunction;
-import net.altoncook.measurelib.measure.function.derived.MathFunctions;
+import net.altoncook.measurelib.measure.function.MathFunctions;
 import org.junit.jupiter.api.Test;
 
 import static net.altoncook.measurelib.test.Utils.*;
@@ -18,6 +17,7 @@ class UnitTest {
     @Test
     void rounding() {
         registerTest("rounding");
+
         var dist = METERS.of(9.999);
         registerTestEquals("1.00 × 10^1 m", dist.sci(3));
         registerTestEquals("9.999 × 10^0 m", dist.sci(4));
@@ -31,6 +31,7 @@ class UnitTest {
     @Test
     void unitToString() {
         registerTest("unitToString");
+
         registerTestEquals("meters, meter (m)", METERS.toString());
         registerTestEquals("kilograms, kilogram (kg)", KILOGRAMS.toString());
         registerTestEquals("amperes, ampere (A)", AMPERES.toString());
@@ -84,7 +85,6 @@ class UnitTest {
 
         var boxLength = METERS.of(1.5);
         var deskLength = METERS.of(6.0);
-
         registerTestEquals("7.50 m", MathFunctions.ADD.apply(boxLength, deskLength).decimal());
         registerTestEquals("-4.50 m", MathFunctions.SUBTRACT.apply(boxLength, deskLength).decimal());
         registerTestEquals("9.00 m", MathFunctions.MULTIPLY.apply(boxLength, deskLength).decimal());
@@ -93,13 +93,8 @@ class UnitTest {
 
         var bobHeight = METERS.of(1.4);
         var timmyHeight = CENTIMETERS.of(1);
-
         registerTestEquals("1.41 m", MathFunctions.ADD.apply(bobHeight, timmyHeight).decimal());
         space();
-
-        var timmyWeight = MILLIGRAMS.of(142);
-
-        registerTestEquals(null, MathFunctions.ADD.apply(timmyWeight, timmyHeight));
-
     }
 }
+

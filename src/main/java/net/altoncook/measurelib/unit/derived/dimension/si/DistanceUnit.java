@@ -1,4 +1,4 @@
-package net.altoncook.measurelib.unit.derived.dimensions.si;
+package net.altoncook.measurelib.unit.derived.dimension.si;
 
 import net.altoncook.measurelib.MeasureLib;
 import net.altoncook.measurelib.unit.foundation.Unit;

@@ -36,11 +36,12 @@ public class CompoundUnit extends Unit<CompoundUnit> {
                 continue;
             }
             double exp = rawExp;
-            if (Math.abs(exp) <= 1e-12 || !Double.isFinite(exp)) { // Skip infinite or near-0 powers of units
+            if (Math.abs(exp) <= 1e-12 || !Double.isFinite(exp)) { // S
+                // skip infinite or near-0 powers of units
                 continue;
             }
 
-            if (unit instanceof CompoundUnit compoundUnit) { // If the unit is a compound unit, flatten it out
+            if (unit instanceof CompoundUnit compoundUnit) { // if the unit is a compound unit, flatten it out
                 compoundUnit.units.forEach(
                         (innerUnit, innerExp) ->
                                 result.merge(innerUnit, innerExp * exp, Double::sum)
@@ -49,7 +50,7 @@ public class CompoundUnit extends Unit<CompoundUnit> {
                 result.merge(unit, exp, Double::sum);
             }
         }
-        // Remove any terms that canceled out to 0 when added
+        // remove any terms that canceled out to 0 when added
         result.entrySet().removeIf(e -> Math.abs(e.getValue()) <= 1e-12);
 
         return result;

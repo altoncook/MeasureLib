@@ -1,7 +1,6 @@
-package net.altoncook.measurelib.measure.function.derived;
+package net.altoncook.measurelib.measure.function;
 
 import net.altoncook.measurelib.measure.Measure;
-import net.altoncook.measurelib.measure.function.foundation.MathFunction;
 import net.altoncook.measurelib.unit.foundation.Unit;
 
 public abstract class BasicMathFunction extends MathFunction {
@@ -23,9 +22,9 @@ public abstract class BasicMathFunction extends MathFunction {
 
         // check to see if the measures being added together share a base unit with each other
         if (baseUnit != measure2.getUnit().getBaseUnit()) {
-            System.err.println("Error adding, measures are not compatible: " + measure1 + ", " + measure2);
-            return null;
+            throw new ArithmeticException("Measures are not compatible: " + measure1 + ", " + measure2);
         }
+
 
         double combinedMagnitude = applyFunction(measure1.getUnit().toBaseDelta(measure1.get()), measure2.getUnit().toBaseDelta(measure2.get()));
 

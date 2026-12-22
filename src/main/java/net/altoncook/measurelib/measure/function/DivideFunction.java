@@ -1,4 +1,4 @@
-package net.altoncook.measurelib.measure.function.derived;
+package net.altoncook.measurelib.measure.function;
 
 public class DivideFunction extends BasicMathFunction {
     protected DivideFunction() {

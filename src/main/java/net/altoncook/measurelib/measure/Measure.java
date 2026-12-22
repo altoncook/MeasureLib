@@ -3,8 +3,8 @@ package net.altoncook.measurelib.measure;
 import net.altoncook.measurelib.measure.constant.Constant;
 import net.altoncook.measurelib.measure.notation.DecimalNotation;
 import net.altoncook.measurelib.measure.notation.ScientificNotation;
-import net.altoncook.measurelib.unit.derived.dimensions.si.DistanceUnit;
-import net.altoncook.measurelib.unit.derived.dimensions.si.MassUnit;
+import net.altoncook.measurelib.unit.derived.dimension.si.DistanceUnit;
+import net.altoncook.measurelib.unit.derived.dimension.si.MassUnit;
 import net.altoncook.measurelib.unit.foundation.Unit;
 
 /**
@@ -39,9 +39,7 @@ public class Measure<U extends Unit<U>> {
     }
 
     public Measure<U> inTerms(Constant constant) {
-        double normalized = (this.constant != null)
-                ? this.constant.normalize(this.magnitude)
-                : this.magnitude;
+        double normalized = this.get();
 
         double correctedMagnitude = (constant != null)
                 ? constant.convert(normalized)
@@ -51,18 +49,27 @@ public class Measure<U extends Unit<U>> {
     }
 
     /**
-     * Gets the magnitude of the Measure. Note this does not convert it to the base unit but does normalize it out of its constant.
+     * Gets the magnitude of the measure. Note this does not convert it to the base unit but does normalize it out of its constant.
      *
-     * @return Magnitude of the Measure in terms of its unit.
+     * @return Magnitude of the measure in terms of its unit.
      */
     public double get() {
         return this.constant != null ? this.constant.normalize(this.magnitude) : this.magnitude;
     }
 
+    /**
+     * Gets the magnitude of the measure. Note this does not convert it to the base unit and does not normalize it out of its constant.
+     *
+     * @return Magnitude of the measure in terms of its unit and constant.
+     */
     public double getRaw() {
         return this.magnitude;
     }
 
+    /**
+     * Gets the Unit of the measure.
+     * @return The unit.
+     */
     public U getUnit() {
         return this.unit;
     }

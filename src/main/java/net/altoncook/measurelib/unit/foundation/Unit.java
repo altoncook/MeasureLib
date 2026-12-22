@@ -9,13 +9,13 @@ import java.util.Map;
 import java.util.Objects;
 
 public abstract class Unit<U extends Unit<U>> {
-    public final String name; // Human-readable name of the unit. should be plural,ve.g. meters
-    public final String nameSingle; // Human-readable name of the unit singular, e.g. meter
-    public final String symbol; // Symbol of the unit. e.g. m, mm, s, K
+    public final String name; // human-readable name of the unit. should be plural, e.g., kilograms
+    public final String nameSingle; // human-readable name of the unit singular, e.g. kilogram
+    public final String symbol; // symbol of the unit, e.g., m, mm, s, K
 
-    private final Unit<U> baseUnit; // Base unit this unit is connected to. will be null if this is a base unit
+    private final Unit<U> baseUnit; // base unit this unit is connected to. will be null if this is a base unit
 
-    private final UnitConverter converter; // Converts to and from the base unit
+    private final UnitConverter converter; // converts to and from the base unit
 
     public Unit(String name, String nameSingle, String symbol, Unit<U> baseUnit, UnitConverter converter) {
         this.name = name;
@@ -33,12 +33,8 @@ public abstract class Unit<U extends Unit<U>> {
         this.converter = UnitConverter.linear(scaleFactor);
     }
 
-    public Unit<U> getBaseUnit() {
-        return this.baseUnit == null ? this : this.baseUnit;
-    }
-
     @SuppressWarnings("unchecked")
-    protected final U self() {
+    private U self() {
         return (U) this;
     }
 
@@ -70,6 +66,10 @@ public abstract class Unit<U extends Unit<U>> {
 
     public CompoundUnit cubed() {
         return pow(3);
+    }
+
+    public Unit<U> getBaseUnit() {
+        return this.baseUnit == null ? this : this.baseUnit;
     }
 
     public double toBaseUnit(double nativeMagnitude) {

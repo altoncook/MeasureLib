@@ -1,10 +1,10 @@
 package net.altoncook.measurelib.unit.derived;
 
 import net.altoncook.measurelib.measure.constant.Constants;
-import net.altoncook.measurelib.unit.derived.dimensions.AngleUnit;
-import net.altoncook.measurelib.unit.derived.dimensions.DataUnit;
-import net.altoncook.measurelib.unit.derived.dimensions.ScalarUnit;
-import net.altoncook.measurelib.unit.derived.dimensions.si.*;
+import net.altoncook.measurelib.unit.derived.dimension.AngleUnit;
+import net.altoncook.measurelib.unit.derived.dimension.DataUnit;
+import net.altoncook.measurelib.unit.derived.dimension.ScalarUnit;
+import net.altoncook.measurelib.unit.derived.dimension.si.*;
 import net.altoncook.measurelib.unit.derived.prefixes.SIPrefixes;
 import net.altoncook.measurelib.unit.foundation.convert.UnitConverter;
 
