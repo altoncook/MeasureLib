@@ -86,7 +86,7 @@ class UnitTest {
         var boxLength = METERS.of(1.5);
         var deskLength = METERS.of(6.0);
         registerTestEquals("7.50 m", MathFunctions.ADD.apply(boxLength, deskLength).decimal());
-        registerTestEquals("-4.50 m", MathFunctions.SUBTRACT.apply(boxLength, deskLength).decimal());
+        registerTestEquals("-4.50 m", MathFunctions.ADD.apply(boxLength, deskLength).decimal());
         registerTestEquals("9.00 m", MathFunctions.MULTIPLY.apply(boxLength, deskLength).decimal());
         registerTestEquals("0.250 m", MathFunctions.DIVIDE.apply(boxLength, deskLength).decimal());
         space();

@@ -11,10 +11,9 @@ public abstract class MathFunction {
     }
 
     /**
-     * Applies the function to 2 measures and outputs another measure. Ordering of the values does matter, for example when dividing or subtracting.
-     * @param measure1 First measure.
-     * @param measure2 Second measure;
+     * Applies the function to some number of measures and outputs another measure. Ordering of the values does matter, for example when dividing or subtracting.
+     * @param measures Measures.
      * @return Output measure.
      */
-    public abstract Measure<?> apply(Measure<?> measure1, Measure<?> measure2);
+    public abstract Measure<?> apply(Measure<?>... measures);
 }
