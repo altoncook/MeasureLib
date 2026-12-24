@@ -11,7 +11,7 @@ import static net.altoncook.measurelib.unit.derived.Units.Mass.*;
 import static net.altoncook.measurelib.unit.derived.Units.Temperature.*;
 import static net.altoncook.measurelib.unit.derived.Units.Time.SECONDS;
 
-class UnitTest {
+class UnitTests {
 
     @Test
     void rounding() {
@@ -75,6 +75,21 @@ class UnitTest {
         var blob = new Measure<>(12345, KILOMETER.per(KILOGRAMS), Constants.PI);
         registerTestEquals("12300 π km / kg", blob.decimal(true));
         registerTestEquals("12300 pi kilometers per kilogram", blob.decimal(false));
+        space();
+    }
+
+    @Test
+    void additive() {
+        registerTest("additive");
+
+        var bobHeight = CELSIUS.of(14);
+        var timmyHeight = CELSIUS.of(23);
+
+        registerTestEquals("310 °C", bobHeight.plus(timmyHeight).in(CELSIUS).decimal());
+        registerTestEquals("-282 °C", bobHeight.minus(timmyHeight).in(CELSIUS).decimal());
+
+        registerTestEquals("37.0 °C", bobHeight.plusDelta(timmyHeight).in(CELSIUS).decimal());
+        registerTestEquals("-9.00 °C", bobHeight.minusDelta(timmyHeight).in(CELSIUS).decimal());
         space();
     }
 }

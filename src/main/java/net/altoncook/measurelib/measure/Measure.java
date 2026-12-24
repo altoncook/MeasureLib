@@ -49,6 +49,71 @@ public class Measure<U extends Unit<U>> {
     }
 
     /**
+     * Adds two measures. This works by converting both into the base, and then adding. If the inputs share a measure, It then converts it back. When adding units with offsets like degrees Celsius, it may produce weird outcomes due to counting the offset twice. Please see {@link #plusDelta}.
+     * @param other Other measure to add with this one.
+     * @return Output measure.
+     */
+    public Measure<U> plus(Measure<U> other) {
+        if (other == null) return null;
+
+        // always preform calculations in the base to make it more standardized
+        Measure<U> output = createMeasure(this.getUnit().toBaseUnit(this.get()) + other.getUnit().toBaseUnit(other.get()), getUnit().getBaseUnit());
+
+        // if the measures share the unit, output it in the original, not the base.
+        if (this.getUnit() == other.getUnit()) {
+            output = output.in(this.getUnit());
+        }
+
+        return output;
+    }
+
+    /**
+     * Subtracts two measures. This works by converting both into the base, and then subtracting. If the inputs share a measure, It then converts it back. When subtracting units with offsets like degrees Celsius, it may produce weird outcomes due to counting the offset twice. Please see {@link #minusDelta}.
+     * @param other Other measure to subtract with this one.
+     * @return Output measure.
+     */
+    public Measure<U> minus(Measure<U> other) {
+        if (other == null) return null;
+
+        Measure<U> output = createMeasure(this.getUnit().toBaseUnit(this.get()) - other.getUnit().toBaseUnit(other.get()), getUnit().getBaseUnit());
+
+        if (this.getUnit() == other.getUnit()) {
+            output = output.in(this.getUnit());
+        }
+
+        return output;
+    }
+
+    public Measure<U> plusDelta(Measure<U> other) {
+        if (other == null) return null;
+
+        Measure<U> output = createMeasure(this.getUnit().toBaseUnit(this.get()) + other.getUnit().toBaseDelta(other.get()), getUnit().getBaseUnit());
+
+        if (this.getUnit() == other.getUnit()) {
+            output = output.in(this.getUnit());
+        }
+
+        return output;
+    }
+
+    public Measure<U> minusDelta(Measure<U> other) {
+        if (other == null) return null;
+
+        Measure<U> output = createMeasure(this.getUnit().toBaseUnit(this.get()) - other.getUnit().toBaseDelta(other.get()), getUnit().getBaseUnit());
+
+        if (this.getUnit() == other.getUnit()) {
+            output = output.in(this.getUnit());
+        }
+
+        return output;
+    }
+
+    @SuppressWarnings("unchecked")
+    private <T extends Unit<T>> Measure<T> createMeasure(double magnitude, Unit<? extends Unit<?>> unit) {
+        return new Measure<>(magnitude, (T) unit);
+    }
+
+    /**
      * Gets the magnitude of the measure. Note this does not convert it to the base unit but does normalize it out of its constant.
      *
      * @return Magnitude of the measure in terms of its unit.
@@ -67,7 +132,7 @@ public class Measure<U extends Unit<U>> {
     }
 
     /**
-     * Gets the Unit of the measure.
+     * Gets the unit of the measure.
      * @return The unit.
      */
     public U getUnit() {
@@ -76,14 +141,6 @@ public class Measure<U extends Unit<U>> {
 
     public Constant getConstant() {
         return this.constant;
-    }
-
-    @Override
-    public String toString() {
-        if (Math.abs(this.magnitude) > 10000 || Math.abs(this.magnitude) < 0.0001) {
-            return sci();
-        }
-        return decimal();
     }
 
     public String decimal(int sigFigs, boolean useSymbols) {
@@ -117,4 +174,13 @@ public class Measure<U extends Unit<U>> {
     public String sci() {
         return sci(3);
     }
+
+    @Override
+    public String toString() {
+        if (Math.abs(this.magnitude) > 10000 || Math.abs(this.magnitude) < 0.0001) {
+            return sci();
+        }
+        return decimal();
+    }
+
 }
