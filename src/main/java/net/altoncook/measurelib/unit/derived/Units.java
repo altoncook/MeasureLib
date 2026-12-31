@@ -83,6 +83,7 @@ public class Units {
         public static final AngleUnit DEGREES = new AngleUnit("degrees", "degree", "°", UnitConverter.linear(Constants.TAU.get() / 360));
     }
 
+    // TODO: turn scalar into foundation
     public static class Scalar {
         public static final ScalarUnit VALUE = ScalarUnit.UNIT_VALUE;
 

@@ -79,17 +79,34 @@ class UnitTests {
     }
 
     @Test
-    void additive() {
-        registerTest("additive");
+    void addingAndSubtracting() {
+        registerTest("addingAndSubtracting");
 
-        var bobHeight = CELSIUS.of(14);
-        var timmyHeight = CELSIUS.of(23);
+        var bob = CELSIUS.of(14);
+        var timmy = CELSIUS.of(23);
 
-        registerTestEquals("310 °C", bobHeight.plus(timmyHeight).in(CELSIUS).decimal());
-        registerTestEquals("-282 °C", bobHeight.minus(timmyHeight).in(CELSIUS).decimal());
+        registerTestEquals("310 °C", bob.plus(timmy).in(CELSIUS).decimal());
+        registerTestEquals("-282 °C", bob.minus(timmy).in(CELSIUS).decimal());
 
-        registerTestEquals("37.0 °C", bobHeight.plusDelta(timmyHeight).in(CELSIUS).decimal());
-        registerTestEquals("-9.00 °C", bobHeight.minusDelta(timmyHeight).in(CELSIUS).decimal());
+        registerTestEquals("37.0 °C", bob.plusDelta(timmy).in(CELSIUS).decimal());
+        registerTestEquals("-9.00 °C", bob.minusDelta(timmy).in(CELSIUS).decimal());
+        space();
+    }
+
+    @Test
+    void multiplyingAndDividing() {
+        registerTest("multiplyingAndDividing");
+
+        var bobHeight = METERS.of(14);
+        var timmyHeight = METERS.of(23);
+
+        registerTestEquals("322 m^2", bobHeight.times(timmyHeight).decimal());
+        registerTestEquals("0.609", bobHeight.dividedBy(timmyHeight).decimal());
+
+        int numberOfBobs = 15;
+
+        registerTestEquals("210 m", bobHeight.times(numberOfBobs).decimal());
+        registerTestEquals("0.933 m", bobHeight.dividedBy(numberOfBobs).decimal());
         space();
     }
 
