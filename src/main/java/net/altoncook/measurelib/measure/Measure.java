@@ -108,6 +108,26 @@ public class Measure<U extends Unit<U>> {
         return output;
     }
 
+    public Measure<U> times(double scalar) {
+        return new Measure<>(this.getRaw() * scalar, this.getUnit(), this.getConstant());
+    }
+
+    public Measure<U> dividedBy(double scalar) {
+        return new Measure<>(this.getRaw() / scalar, this.getUnit(), this.getConstant());
+    }
+
+    public Measure<?> times(Measure<?> other) {
+        if (other == null) return null;
+
+        return this.<U>createMeasure(this.get() * other.get(), this.getUnit().times(other.getUnit()));
+    }
+
+    public Measure<?> dividedBy(Measure<?> other) {
+        if (other == null) return null;
+
+        return this.<U>createMeasure(this.get() / other.get(), this.getUnit().per(other.getUnit()));
+    }
+
     @SuppressWarnings("unchecked")
     private <T extends Unit<T>> Measure<T> createMeasure(double magnitude, Unit<? extends Unit<?>> unit) {
         return new Measure<>(magnitude, (T) unit);

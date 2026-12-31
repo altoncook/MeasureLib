@@ -92,5 +92,22 @@ class UnitTests {
         registerTestEquals("-9.00 °C", bobHeight.minusDelta(timmyHeight).in(CELSIUS).decimal());
         space();
     }
+
+    @Test
+    void multiplying() {
+        registerTest("multiplying");
+
+        var bobHeight = CELSIUS.of(14);
+        var timmyHeight = CELSIUS.of(23);
+
+        registerTestEquals("322 °C^2", bobHeight.times(timmyHeight).decimal());
+        registerTestEquals("0.609", bobHeight.dividedBy(timmyHeight).decimal());
+
+        int numberOfBobs = 15;
+
+        registerTestEquals("210 °C", bobHeight.times(numberOfBobs).decimal());
+        registerTestEquals("0.933 °C", bobHeight.dividedBy(numberOfBobs).decimal());
+        space();
+    }
 }
 
